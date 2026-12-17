@@ -1,0 +1,1 @@
+Place optimized, licensed wedding images in this directory. Suggested names: cover-optimized.webp, hero-card.webp, og-betrothal.jpg. Gallery assets belong in gallery/ and decorative transparent assets in decorations/.
