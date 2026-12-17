@@ -47,7 +47,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     <MusicContext.Provider value={{ isPlaying, startMusic, toggleMusic }}>
       <audio
         ref={audioRef}
-        src="/music/our-wedding-song.wav"
+        src="/music/song.mp3"
         loop
         preload="auto"
         onPlay={() => setIsPlaying(true)}

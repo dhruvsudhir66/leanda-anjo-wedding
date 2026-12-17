@@ -8,41 +8,42 @@ export function TheCouple() {
   return (
     <section
       id="couple"
-      className="relative isolate overflow-hidden bg-[#19231B] px-5 py-14 text-[#E8DCC8] sm:px-8 sm:py-20"
+      className="relative isolate overflow-hidden bg-[#202E25] px-6 py-24 text-[#E8DCC8] sm:px-10 sm:py-32 lg:py-36"
     >
-      {/* Background atmosphere */}
+      {/* Same background atmosphere as Events */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 42%, rgba(111, 125, 91, 0.16), transparent 65%)",
-        }}
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(183,157,112,0.13),transparent_65%)]"
+      />
+
+      {/* Shared decorative wave overlay */}
+      <Image
+        src="/images/events-wave-right.png"
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="35vw"
+        className="pointer-events-none -z-10 object-contain object-right-top opacity-[0.07]"
       />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Section heading */}
-        <div className="mb-9 text-center sm:mb-14">
-          <div className="mb-6 flex items-center justify-center gap-3">
-            <span className="h-px w-9 bg-[#B7A47E]/70" />
-            <span className="text-[9px] font-medium uppercase tracking-[0.38em] text-[#B7A47E]">
-              The two of us
-            </span>
-            <span className="h-px w-9 bg-[#B7A47E]/70" />
-          </div>
+        <header className="mx-auto mb-20 max-w-2xl text-center sm:mb-24">
+          <p className="text-[9px] font-medium uppercase tracking-[0.38em] text-[#B7A47E]">
+            The two of us
+          </p>
 
-          <h2 className="font-editorial text-[clamp(2.7rem,9vw,5rem)] font-light leading-none tracking-[-0.04em]">
+          <h2 className="mt-6 font-editorial text-[clamp(2.8rem,8vw,5rem)] font-light leading-[1.08] tracking-[-0.045em] text-[#F0E7D8]">
             Meet the couple
           </h2>
 
-          <p className="mt-3 font-script text-3xl text-[#B7A47E] sm:text-4xl">
+          <p className="mt-5 font-script text-[2rem] leading-none text-[#BDA77E] sm:text-[2.3rem]">
             Two hearts, one beautiful story.
           </p>
-        </div>
+        </header>
 
-        {/* Couple galleries */}
-        <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
-          {/* Bride */}
+        {/* Couple profiles */}
+        <div className="grid gap-24 md:grid-cols-2 md:gap-16 lg:gap-24">
           <PersonGallery
             name={wedding.couple.firstNameTwo}
             role="The bride"
@@ -51,11 +52,9 @@ export function TheCouple() {
               "/images/bride-2.webp",
               "/images/bride-3.webp",
             ]}
-            description="Daughter of Late Varghese Kudiyirikkal and Mrs. Ancy Varghese, sister to Loyed Varghese, and blessed to have Aneena as part of our family.
-             Forever grateful for the love, values and cherished memories that make my family my greatest blessing."
+            description="Daughter of Late Varghese Kudiyirikkal and Mrs. Ancy Varghese, sister to Loyed Varghese, and blessed to have Aneena as part of our family. Forever grateful for the love, values and cherished memories that make my family my greatest blessing."
           />
 
-          {/* Groom */}
           <PersonGallery
             name={wedding.couple.firstNameOne}
             role="The groom"
@@ -69,10 +68,14 @@ export function TheCouple() {
         </div>
 
         {/* Closing detail */}
-        <div className="mt-12 flex items-center justify-center gap-4 sm:mt-16">
-          <span className="h-px w-12 bg-[#B7A47E]/40" />
-          <span className="font-script text-3xl text-[#B7A47E]">A &amp; L</span>
-          <span className="h-px w-12 bg-[#B7A47E]/40" />
+        <div className="mt-24 flex items-center justify-center gap-4 sm:mt-28">
+          <span className="h-px w-10 bg-[#B7A47E]/40" />
+
+          <span className="font-script text-3xl text-[#BDA77E]">
+            A &amp; L
+          </span>
+
+          <span className="h-px w-10 bg-[#B7A47E]/40" />
         </div>
       </div>
     </section>
@@ -94,137 +97,117 @@ function PersonGallery({
 }: PersonGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Automatically advance the photographs
   useEffect(() => {
+    if (images.length <= 1) return;
+
     const interval = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % images.length);
-    }, 4500);
+    }, 5000);
 
     return () => window.clearInterval(interval);
   }, [images.length]);
 
+  const displayName =
+    name.charAt(0).toUpperCase() + name.slice(1);
+
   return (
-    <article className="mx-auto w-full max-w-[440px]">
-      {/* Framed photograph */}
-      <div className="relative mx-auto w-full max-w-[390px]">
-        {/* Champagne photograph mount */}
+    <article className="mx-auto w-full max-w-[420px]">
+      {/* Polaroid photograph */}
+      <div className="relative mx-auto w-full max-w-[340px]">
+        {/* Soft glow */}
         <div
-          className="
-          relative
-          bg-[#E7DDC9]
-          p-[7px]
-          shadow-[0_24px_65px_rgba(0,0,0,0.35)]
-          sm:p-[9px]
-        "
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-5 bg-[#C1A77A]/[0.055] blur-2xl"
+        />
+
+        {/* Polaroid card */}
+        <div
+          className={`relative z-10 bg-[#F1EBDD] p-3 pb-7 shadow-[0_18px_45px_rgba(0,0,0,0.28),0_2px_5px_rgba(0,0,0,0.12)] transition-transform duration-500 sm:p-3.5 sm:pb-9 ${
+            role === "The bride"
+              ? "-rotate-[1deg] hover:rotate-0"
+              : "rotate-[1deg] hover:rotate-0"
+          }`}
         >
           {/* Image carousel */}
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#263629]">
-            {images.map((src, index) => (
-              <div
-                key={src}
-                className={`
-                  absolute inset-0
-                  transition-opacity duration-1000 ease-in-out
-                  motion-reduce:transition-none
-                  ${
-                    activeIndex === index ? "z-10 opacity-100" : "z-0 opacity-0"
-                  }
-                `}
-              >
-                <Image
-                  src={src}
-                  alt={`${name} - ${role}, photograph ${index + 1}`}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 768px) 85vw, 35vw"
-                  className={`
-                    object-cover object-center
-                    transition-transform duration-[5000ms] ease-out
-                    motion-reduce:transition-none
-                    ${activeIndex === index ? "scale-[1.055]" : "scale-100"}
-                  `}
-                />
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#263629] ring-1 ring-inset ring-[#5D503C]/10">
+            {images.map((src, index) => {
+              const isActive = activeIndex === index;
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111A13]/35 via-transparent to-transparent" />
-              </div>
-            ))}
+              return (
+                <div
+                  key={src}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    isActive
+                      ? "z-10 opacity-100"
+                      : "z-0 opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${displayName} - ${role}, photograph ${index + 1}`}
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 768px) 85vw, 35vw"
+                    className={`object-cover object-center transition-transform duration-[6000ms] ease-out ${
+                      isActive ? "scale-[1.055]" : "scale-100"
+                    }`}
+                  />
 
-            {/* Image counter */}
-            <div
-              className="
-              absolute bottom-5 right-5 z-30
-              flex items-center gap-2
-              bg-[#19231B]/70
-              px-3 py-2
-              backdrop-blur-sm
-            "
-            >
-              <span className="font-editorial text-[11px] tracking-[0.2em] text-[#F1EBDD]">
-                0{activeIndex + 1}
-              </span>
-
-              <span className="h-3 w-px bg-[#B7A47E]/50" />
-
-              <span className="font-editorial text-[10px] tracking-[0.2em] text-[#E8DCC8]/65">
-                0{images.length}
-              </span>
-            </div>
+                  {/* Gentle photograph toning */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#111A13]/20 via-transparent to-[#111A13]/[0.03]"
+                  />
+                </div>
+              );
+            })}
           </div>
+
+          {/* Polaroid caption */}
+          <p className="mt-4 text-center font-script text-[2rem] leading-none text-[#72684F] sm:text-[2.2rem]">
+            {displayName}
+          </p>
         </div>
 
-        {/* Minimal numbered navigation */}
-        <div className="mt-4 flex items-center justify-center gap-6">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`Show photograph ${index + 1} of ${name}`}
-              aria-pressed={activeIndex === index}
-              onClick={() => setActiveIndex(index)}
-              className={`
-                font-editorial text-[10px] tracking-[0.2em]
-                transition-colors duration-300
-                ${
-                  activeIndex === index
-                    ? "text-[#D1B98B]"
-                    : "text-[#B7A47E]/40 hover:text-[#B7A47E]"
-                }
-              `}
-            ><span className={`block h-1.5 w-1.5 rounded-full ${activeIndex === index ? "bg-[#D1B98B]" : "bg-[#B7A47E]/40"}`} /></button>
-          ))}
-        </div>
+        {/* Carousel navigation */}
+        {images.length > 1 && (
+          <div className="mt-7 flex items-center justify-center gap-3">
+            {images.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Show photograph ${index + 1} of ${displayName}`}
+                aria-pressed={activeIndex === index}
+                onClick={() => setActiveIndex(index)}
+                className="flex h-6 w-7 items-center justify-center focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#D1B98B]"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-300 ${
+                    activeIndex === index
+                      ? "h-1.5 w-5 bg-[#D1B98B]"
+                      : "h-1 w-1 bg-[#B7A47E]/45"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Person details */}
-      <div className="px-2 pt-6 text-center sm:pt-8">
-        <span className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#B7A47E]">
+      {/* Person information */}
+      <div className="mx-auto max-w-[370px] px-2 pt-9 text-center sm:pt-10">
+        <p className="text-[9px] font-medium uppercase tracking-[0.32em] text-[#B7A47E]">
           {role}
-        </span>
+        </p>
 
-        <h3
-          className="
-  mt-3
-  font-script
-  text-5xl
-  font-normal
-  leading-tight
-  text-[#E8DCC8]
-  sm:text-5xl
-"
-        >
+        <h3 className="mt-4 font-script text-[3.4rem] font-normal leading-tight text-[#F0E7D8] sm:text-[3.8rem]">
           <span className="font-script-initial">
-            {name.charAt(0).toUpperCase()}
+            {displayName.charAt(0)}
           </span>
-          {name.slice(1)}
+          {displayName.slice(1)}
         </h3>
 
-        <div className="mx-auto my-4 flex items-center justify-center gap-3">
-          <span className="h-px w-8 bg-[#B7A47E]/50" />
-          <span className="h-1 w-1 rotate-45 bg-[#B7A47E]" />
-          <span className="h-px w-8 bg-[#B7A47E]/50" />
-        </div>
-
-        <p className="mx-auto max-w-sm font-editorial text-[15px] font-light leading-[1.75] text-[#D0C8B9]">
+        <p className="mx-auto mt-6 max-w-[340px] font-editorial text-[14px] font-light leading-[1.9] text-[#D0C8B9] sm:text-[15px]">
           {description}
         </p>
       </div>

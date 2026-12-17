@@ -61,33 +61,32 @@ export function Hero() {
     <section className="relative flex min-h-svh w-full items-end justify-center overflow-hidden bg-[#151810] px-5 pb-[14svh] text-center text-[#F2E8D7] sm:pb-[12svh]">
 
       {/* Background video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/images/story.webp"
-        aria-hidden="true"
-        disablePictureInPicture
-        className="
-          absolute inset-0
-          h-full w-full
-          object-cover
-          object-[center_35%]
-          sm:object-center
-          [backface-visibility:hidden]
-          [transform:translateZ(0)]
-        "
-        style={{
-          filter: "brightness(0.96) contrast(1.06) saturate(0.92)",
-        }}
-      >
-        <source
-          src="https://media.wyvernstack.com/wedding_video_enhanced_1080p.mp4"
-          type="video/mp4"
-        />
-      </video>
+<video
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+  disablePictureInPicture
+  className="
+    absolute inset-0
+    h-full w-full
+    object-cover
+    [backface-visibility:hidden]
+    [transform:translateZ(0)]
+  "
+  style={{
+    backgroundColor: "#151810",
+    objectPosition: "55% 40%",
+    filter: "brightness(0.96) contrast(1.06) saturate(0.92)",
+  }}
+>
+  <source
+    src={wedding.media.heroVideo}
+    type="video/mp4"
+  />
+</video>
 
       {/* Base cinematic olive tint */}
       <div

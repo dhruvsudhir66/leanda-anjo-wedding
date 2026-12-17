@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -12,13 +11,13 @@ export function Gallery() {
   const closeLightbox = () => setActiveIndex(null);
 
   const showNext = () => {
-    if (activeIndex !== null) {
+    if (activeIndex !== null && images.length > 0) {
       setActiveIndex((activeIndex + 1) % images.length);
     }
   };
 
   const showPrevious = () => {
-    if (activeIndex !== null) {
+    if (activeIndex !== null && images.length > 0) {
       setActiveIndex(
         (activeIndex - 1 + images.length) % images.length
       );
@@ -43,8 +42,6 @@ export function Gallery() {
     };
   }, [activeIndex, images.length]);
 
-  // Masonry-style editorial arrangement.
-  // Images use their natural aspect ratio within each column.
   const layouts = [
     "md:mt-0",
     "md:mt-16",
@@ -69,14 +66,15 @@ export function Gallery() {
       />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* Editorial heading */}
         <div className="mb-8 text-center sm:mb-12">
           <div className="mb-6 flex items-center justify-center gap-3">
             <span className="h-px w-9 bg-[#A18D68]/70" />
+
             <span className="text-[9px] font-medium uppercase tracking-[0.38em] text-[#8C7958]">
               Moments to keep
             </span>
+
             <span className="h-px w-9 bg-[#A18D68]/70" />
           </div>
 
@@ -108,51 +106,32 @@ export function Gallery() {
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`Open photograph ${index + 1}`}
-              className={`
-                group relative mb-2.5 block w-full break-inside-avoid
-                overflow-hidden bg-[#E1D8C5]
-                text-left sm:mb-5
-                ${layouts[index % layouts.length]}
-              `}
+              className={`group relative mb-2.5 block w-full break-inside-avoid overflow-hidden bg-[#E1D8C5] p-[3px] text-left shadow-[0_3px_12px_rgba(38,54,41,0.07)] transition-shadow duration-500 hover:shadow-[0_8px_22px_rgba(38,54,41,0.12)] sm:mb-5 ${layouts[index % layouts.length]}`}
             >
-              <div className="relative w-full">
+              <div className="relative w-full overflow-hidden bg-[#E1D8C5]">
                 <Image
                   src={src}
                   alt={`Wedding memory ${index + 1}`}
                   width={900}
                   height={1200}
                   sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 380px"
-                  className="
-                    block h-auto w-full
-                    transition-transform duration-700 ease-out
-                    group-hover:scale-[1.035]
-                  "
+                  className="block h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>
 
-              {/* Subtle image treatment */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142017]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              {/* Very subtle warm image overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[3px] bg-[#C8B58E]/[0.035] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              />
 
               {/* Photograph number */}
-              <span className="
-                absolute bottom-3 left-3
-                font-editorial text-[10px] tracking-[0.2em]
-                text-white opacity-0
-                transition-opacity duration-500
-                group-hover:opacity-100
-              ">
+              <span className="absolute bottom-3 left-3 font-editorial text-[10px] tracking-[0.2em] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                 {String(index + 1).padStart(2, "0")}
               </span>
 
               {/* Expand indicator */}
-              <span className="
-                absolute bottom-3 right-3
-                flex h-8 w-8 items-center justify-center
-                border border-white/60
-                text-sm text-white
-                opacity-0 transition-opacity duration-500
-                group-hover:opacity-100
-              ">
+              <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center border border-white/60 text-sm text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                 ↗
               </span>
             </button>
@@ -162,9 +141,11 @@ export function Gallery() {
         {/* Bottom ornament */}
         <div className="mt-10 flex items-center justify-center gap-4 sm:mt-16">
           <span className="h-px w-12 bg-[#A18D68]/50" />
+
           <span className="font-script text-3xl text-[#8B795B]">
             A &amp; L
           </span>
+
           <span className="h-px w-12 bg-[#A18D68]/50" />
         </div>
       </div>
@@ -178,7 +159,7 @@ export function Gallery() {
           aria-label="Wedding photo gallery"
           onClick={closeLightbox}
         >
-          {/* Close */}
+          {/* Close button */}
           <button
             type="button"
             onClick={closeLightbox}
@@ -186,19 +167,6 @@ export function Gallery() {
             className="absolute right-5 top-5 z-20 flex h-11 w-11 items-center justify-center border border-[#E8DCC8]/30 text-2xl text-[#E8DCC8] transition-colors hover:bg-[#E8DCC8]/10"
           >
             ×
-          </button>
-
-          {/* Previous */}
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              showPrevious();
-            }}
-            aria-label="Previous photograph"
-            className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[#E8DCC8]/30 text-2xl text-[#E8DCC8] transition-colors hover:bg-[#E8DCC8]/10 sm:left-8"
-          >
-            ‹
           </button>
 
           {/* Selected photograph */}
@@ -217,25 +185,19 @@ export function Gallery() {
             />
           </div>
 
-          {/* Next */}
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              showNext();
-            }}
-            aria-label="Next photograph"
-            className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[#E8DCC8]/30 text-2xl text-[#E8DCC8] transition-colors hover:bg-[#E8DCC8]/10 sm:right-8"
-          >
-            ›
-          </button>
-
-          {/* Counter */}
+          {/* Photo counter */}
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-editorial text-xs tracking-[0.3em] text-[#E8DCC8]">
             {String(activeIndex + 1).padStart(2, "0")}
+
             <span className="mx-3 text-[#B7A47E]/50">/</span>
+
             {String(images.length).padStart(2, "0")}
           </div>
+
+          {/* Keyboard navigation hint */}
+          <p className="absolute bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.2em] text-[#E8DCC8]/40">
+            Use your keyboard to browse
+          </p>
         </div>
       )}
     </section>

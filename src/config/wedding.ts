@@ -66,4 +66,8 @@ export const wedding = {
     deadline: "PLEASE RESPOND BY JUNE 25, 2027",
     email: "hello@example.com",
   },
+
+  media: {
+    heroVideo: "https://media.wyvernstack.com/leanda-anjo-wedding.mp4",
+  },
 } as const;
