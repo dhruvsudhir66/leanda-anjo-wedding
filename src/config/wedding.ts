@@ -68,6 +68,6 @@ export const wedding = {
   },
 
   media: {
-    heroVideo: "https://media.wyvernstack.com/leanda-anjo-wedding.mp4",
+    heroVideo: "https://media.wyvernstack.com/wedding_video_30s_2k.mp4",
   },
 } as const;
