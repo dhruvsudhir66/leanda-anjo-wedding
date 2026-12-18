@@ -16,19 +16,19 @@ export const wedding = {
 
   venue: {
     ceremony: {
-      name: "The Garden Estate",
-      city: "BROOKLYN, NEW YORK",
-      address: "123 Garden Lane, Brooklyn, NY",
-      time: "4:00 PM",
-      mapUrl: "https://maps.google.com/",
+      name: "St Mary's Catholic Church",
+      city: "Ponganamkad",
+      address: "",
+      time: "3:30 PM",
+      mapUrl: "https://maps.app.goo.gl/ohbJ6otB4uF3LMi8A?g_st=aw",
     },
 
     reception: {
-      name: "Reception Venue Name",
-      city: "CITY, LOCATION",
-      address: "Reception venue address",
-      time: "Reception time",
-      mapUrl: "https://maps.google.com/",
+      name: "Golden Jubilee Hall",
+      city: "Ponganamkad",
+      address: "",
+      time: "6:00 PM onwards",
+      mapUrl: "https://maps.app.goo.gl/rCE8p4mRbHBah3Np7",
     },
   },
 
@@ -36,7 +36,7 @@ export const wedding = {
     eyebrow: "TOGETHER WITH THEIR FAMILIES",
     invitationLine: "JOYFULLY INVITE YOU TO CELEBRATE",
     buttonLabel: "OPEN INVITATION",
-    image: "/images/save-the-date-cover.jpeg",
+    image: "/images/save-the-date-cover.webp",
   },
 
   images: {

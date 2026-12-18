@@ -63,7 +63,7 @@ export function TheCouple() {
               "/images/groom-2.webp",
               "/images/groom-3.webp",
             ]}
-            description="His story brought him to an unexpected meeting, where conversations became memories and two separate paths began moving towards a shared future."
+            description="Son of Mr. Anto P D & Mrs. Ruby Anto. A kind and thoughtful soul who finds happiness in the little things. He loves spending time with family, sharing laughter and looking forward to all the adventures life has in store."
           />
         </div>
 
