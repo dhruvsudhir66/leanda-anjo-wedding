@@ -25,18 +25,39 @@ const allura = Allura({
 
 export const metadata: Metadata = {
   title: "Anjo & Leanda | Wedding Invitation",
-  description: "A celebration of love, family and forever. Join Anjo and Leanda as they begin their next chapter.",
+  description:
+    "A celebration of love, family and forever. Join Anjo and Leanda as they begin their next chapter.",
+
   openGraph: {
     title: "Anjo & Leanda | Wedding Invitation",
     description: "A celebration of love, family and forever.",
     type: "website",
+    images: [
+      {
+        url: "/images/wedding-share.png",
+        width: 1200,
+        height: 630,
+        alt: "Anjo & Leanda | Wedding Invitation",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Anjo & Leanda | Wedding Invitation",
+    description: "A celebration of love, family and forever.",
+    images: ["/images/wedding-share.jpg"],
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${dmSans.variable} ${allura.variable}`}>
+      <body
+        className={`${cormorant.variable} ${dmSans.variable} ${allura.variable}`}
+      >
         <MusicProvider>{children}</MusicProvider>
       </body>
     </html>
