@@ -24,6 +24,8 @@ const allura = Allura({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anjo-leanda-wedding.wyvernstack.com"),
+
   title: "Anjo & Leanda | Wedding Invitation",
   description:
     "A celebration of love, family and forever. Join Anjo and Leanda as they begin their next chapter.",
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
     title: "Anjo & Leanda | Wedding Invitation",
     description: "A celebration of love, family and forever.",
     type: "website",
+    url: "https://anjo-leanda-wedding.wyvernstack.com",
     images: [
       {
         url: "/images/wedding-share.png",
@@ -46,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anjo & Leanda | Wedding Invitation",
     description: "A celebration of love, family and forever.",
-    images: ["/images/wedding-share.jpg"],
+    images: ["/images/wedding-share.png"],
   },
 };
 
