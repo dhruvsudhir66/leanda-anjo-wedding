@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     url: "https://anjo-leanda-wedding.wyvernstack.com",
     images: [
       {
-        url: "/images/wedding-share.png",
+        url: "/images/wedding-share-v2.png",
         width: 1200,
         height: 630,
         alt: "Anjo & Leanda | Wedding Invitation",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anjo & Leanda | Wedding Invitation",
     description: "A celebration of love, family and forever.",
-    images: ["/images/wedding-share.png"],
+    images: ["/images/wedding-share-v2.png"],
   },
 };
 
