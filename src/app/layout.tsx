@@ -1,5 +1,9 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Allura } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Cormorant_Garamond,
+  DM_Sans,
+  Allura,
+} from "next/font/google";
 import "./globals.css";
 import { MusicProvider } from "@/components/providers/MusicProvider";
 
@@ -23,34 +27,83 @@ const allura = Allura({
   weight: "400",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://anjo-leanda-wedding.wyvernstack.com"),
+// Your actual deployed website URL
+const siteUrl = "https://anjo-leanda-wedding.wyvernstack.com";
 
-  title: "Anjo & Leanda | Wedding Invitation",
+// Absolute Open Graph image URL
+const shareImage =
+  "https://anjo-leanda-wedding.wyvernstack.com/images/wedding-share-v2.png";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "Anjo & Leanda | Wedding Invitation",
+    template: "%s | Anjo & Leanda",
+  },
+
   description:
     "A celebration of love, family and forever. Join Anjo and Leanda as they begin their next chapter.",
 
+  applicationName: "Anjo & Leanda | Wedding Invitation",
+
   openGraph: {
-    title: "Anjo & Leanda | Wedding Invitation",
-    description: "A celebration of love, family and forever.",
     type: "website",
-    url: "https://anjo-leanda-wedding.wyvernstack.com",
+    locale: "en_IN",
+    url: "/",
+    siteName: "Anjo & Leanda",
+
+    title: "The Wedding of Anjo & Leanda",
+
+    description:
+      "With grateful hearts, Anjo and Leanda invite you to celebrate their wedding. We would love to have you with us on this special occasion.",
+
     images: [
       {
-        url: "/images/wedding-share-v2.png",
+        url: shareImage,
         width: 1200,
         height: 630,
-        alt: "Anjo & Leanda | Wedding Invitation",
+        alt: "The Wedding of Anjo & Leanda",
+        type: "image/png",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Anjo & Leanda | Wedding Invitation",
-    description: "A celebration of love, family and forever.",
-    images: ["/images/wedding-share-v2.png"],
+
+    title: "The Wedding of Anjo & Leanda",
+
+    description:
+      "You are warmly invited to celebrate the wedding of Anjo and Leanda.",
+
+    images: [
+      {
+        url: shareImage,
+        alt: "The Wedding of Anjo & Leanda",
+      },
+    ],
   },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#202E25",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
