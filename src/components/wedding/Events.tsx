@@ -71,6 +71,10 @@ export function Events() {
                 {event.name}
               </h3>
 
+              <p className="mt-5 font-editorial text-xl font-light tracking-wide text-[#e3dbcc]">
+                {event.city}
+              </p>
+
               {/* Time */}
               <p className="mt-5 font-editorial text-xl font-light tracking-wide text-[#D6C29C]">
                 {event.time}

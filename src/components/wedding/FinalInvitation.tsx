@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { wedding } from "@/config/wedding";
 
-const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzScO8Pt-qyg-nvgOQ7yl3Jx8RySgQSh6N8XM0pja4KkxfK2CT6pAoWfXKl4o7AQJaa/exec";
 
 type Attendance = "yes" | "no";
 
@@ -20,11 +20,6 @@ export function FinalInvitation() {
 
     if (!name.trim() || !attendance) {
       setError("Please enter your name and select your attendance.");
-      return;
-    }
-
-    if (SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-      setError("Please configure the RSVP submission URL first.");
       return;
     }
 

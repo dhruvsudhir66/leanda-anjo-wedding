@@ -36,7 +36,7 @@ export const wedding = {
     eyebrow: "TOGETHER WITH THEIR FAMILIES",
     invitationLine: "JOYFULLY INVITE YOU TO CELEBRATE",
     buttonLabel: "OPEN INVITATION",
-    image: "/images/save-the-date-cover.webp",
+    image: "/images/save-the-date-cover-new.webp",
   },
 
   images: {

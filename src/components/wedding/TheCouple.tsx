@@ -45,17 +45,6 @@ export function TheCouple() {
         {/* Couple profiles */}
         <div className="grid gap-24 md:grid-cols-2 md:gap-16 lg:gap-24">
           <PersonGallery
-            name={wedding.couple.firstNameTwo}
-            role="The bride"
-            images={[
-              "/images/bride-1.webp",
-              "/images/bride-2.webp",
-              "/images/bride-3.webp",
-            ]}
-            description="Daughter of late Varghese Kudiyirikkal and Mrs. Ancy Varghese, and sister to Loyed Varghese. Deeply grateful for the love, values, and treasured memories that my family has given me, and so happy to welcome Aneena into our lives as one of our own."
-          />
-
-          <PersonGallery
             name={wedding.couple.firstNameOne}
             role="The groom"
             images={[
@@ -65,15 +54,24 @@ export function TheCouple() {
             ]}
             description="Son of Mr. Anto P. D. and Mrs. Ruby Anto. A gentle and thoughtful soul who finds joy in life's simplest moments. He cherishes time with family, the warmth of shared laughter, and embraces each new adventure with an open heart."
           />
+
+          <PersonGallery
+            name={wedding.couple.firstNameTwo}
+            role="The bride"
+            images={[
+              "/images/bride-1.webp",
+              "/images/bride-2.webp",
+              "/images/bride-3.webp",
+            ]}
+            description="Daughter of late Varghese Kudiyirikkal and Mrs. Ancy Varghese, and sister to Loyed Varghese. Deeply grateful for the love, values, and treasured memories that my family has given me, and so happy to welcome Aneena into our lives as one of our own."
+          />
         </div>
 
         {/* Closing detail */}
         <div className="mt-24 flex items-center justify-center gap-4 sm:mt-28">
           <span className="h-px w-10 bg-[#B7A47E]/40" />
 
-          <span className="font-script text-3xl text-[#BDA77E]">
-            A &amp; L
-          </span>
+          <span className="font-script text-3xl text-[#BDA77E]">A &amp; L</span>
 
           <span className="h-px w-10 bg-[#B7A47E]/40" />
         </div>
@@ -107,8 +105,7 @@ function PersonGallery({
     return () => window.clearInterval(interval);
   }, [images.length]);
 
-  const displayName =
-    name.charAt(0).toUpperCase() + name.slice(1);
+  const displayName = name.charAt(0).toUpperCase() + name.slice(1);
 
   return (
     <article className="mx-auto w-full max-w-[420px]">
@@ -137,9 +134,7 @@ function PersonGallery({
                 <div
                   key={src}
                   className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                    isActive
-                      ? "z-10 opacity-100"
-                      : "z-0 opacity-0"
+                    isActive ? "z-10 opacity-100" : "z-0 opacity-0"
                   }`}
                 >
                   <Image
@@ -201,9 +196,7 @@ function PersonGallery({
         </p>
 
         <h3 className="mt-4 font-script text-[3.4rem] font-normal leading-tight text-[#F0E7D8] sm:text-[3.8rem]">
-          <span className="font-script-initial">
-            {displayName.charAt(0)}
-          </span>
+          <span className="font-script-initial">{displayName.charAt(0)}</span>
           {displayName.slice(1)}
         </h3>
 
