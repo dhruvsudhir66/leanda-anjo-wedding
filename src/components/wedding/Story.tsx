@@ -185,10 +185,7 @@ export function Story() {
                   sm:leading-[1.9]
                 "
               >
-                We didn&apos;t plan to meet each other, but life had other
-                plans. Our families brought us together, and somewhere
-                between the conversations and little moments, we found
-                our person.
+                Some of the most beautiful stories begin in the most unexpected ways. Brought together by our families, what started as a simple introduction slowly blossomed into something special. Through heartfelt conversations and little moments, we discovered a connection that felt meant to be.And now, with grateful hearts, we're looking forward to a lifetime of love, laughter, and memories together.
               </p>
 
               <p

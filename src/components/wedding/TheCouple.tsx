@@ -52,7 +52,7 @@ export function TheCouple() {
               "/images/bride-2.webp",
               "/images/bride-3.webp",
             ]}
-            description="Daughter of Late Varghese Kudiyirikkal and Mrs. Ancy Varghese, sister to Loyed Varghese, and blessed to have Aneena as part of our family. Forever grateful for the love, values and cherished memories that make my family my greatest blessing."
+            description="Daughter of late Varghese Kudiyirikkal and Mrs. Ancy Varghese, and sister to Loyed Varghese. Deeply grateful for the love, values, and treasured memories that my family has given me, and so happy to welcome Aneena into our lives as one of our own."
           />
 
           <PersonGallery
@@ -63,7 +63,7 @@ export function TheCouple() {
               "/images/groom-2.webp",
               "/images/groom-3.webp",
             ]}
-            description="Son of Mr. Anto P D & Mrs. Ruby Anto. A kind and thoughtful soul who finds happiness in the little things. He loves spending time with family, sharing laughter and looking forward to all the adventures life has in store."
+            description="Son of Mr. Anto P. D. and Mrs. Ruby Anto. A gentle and thoughtful soul who finds joy in life's simplest moments. He cherishes time with family, the warmth of shared laughter, and embraces each new adventure with an open heart."
           />
         </div>
 

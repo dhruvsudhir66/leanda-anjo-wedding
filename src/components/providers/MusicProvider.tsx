@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   createContext,
   useCallback,
   useContext,
@@ -42,6 +43,23 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       setIsPlaying(false);
     }
   }, [startMusic]);
+
+  useEffect(() => {
+  const handleVisibilityChange = () => {
+    if (document.hidden) {
+      audioRef.current?.pause();
+    }
+  };
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+  };
+}, []);
 
   return (
     <MusicContext.Provider value={{ isPlaying, startMusic, toggleMusic }}>
