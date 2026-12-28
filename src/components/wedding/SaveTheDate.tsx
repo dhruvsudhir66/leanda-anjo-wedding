@@ -71,16 +71,16 @@ export function SaveTheDate() {
   if (isInvitationOpen) {
     return (
       <div className="invitation-reveal">
-        <main className="overflow-hidden bg-[#151810]">
-          <MusicPlayer />
-          <Hero />
-          <Story />
-          <TheCouple />
-          <Gallery />
-          <Events />
-          <FinalInvitation />
-          <Footer />
-        </main>
+<main className="overflow-hidden bg-[#151810]">
+  <MusicPlayer />
+  <Hero />
+  <Story />
+  <TheCouple />
+  <Gallery />
+  <Events />
+  <FinalInvitation />
+  <Footer />
+</main>
       </div>
     );
   }
@@ -107,46 +107,45 @@ export function SaveTheDate() {
         "
       />
 
-      {/* Full-screen cinematic olive overlay */}
+      {/* Soft cinematic shading.
+          Keeps the image visible instead of heavily darkening it. */}
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-0 z-1
-          bg-[#10170F]/35
-        "
-      />
-
-      {/* Main readability gradient */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0 z-2
-          bg-gradient-to-b
-          from-[#10170F]/65
-          via-[#10170F]/15
+          absolute inset-0 z-1
+          bg-linear-to-b
+          from-[#172016]/55
+          via-[#1B2116]/5
           via-45%
-          to-[#10170F]/70
+          to-[#151A12]/60
         "
       />
 
-      {/* Focused contrast behind the central typography */}
+      {/* Warm olive colour wash */}
+      <div
+        aria-hidden="true"
+        className="
+          absolute inset-0 z-2
+          bg-[#77734C]/10
+          mix-blend-soft-light
+        "
+      />
+
+      {/* Gentle central champagne glow */}
       <div
         aria-hidden="true"
         className="
           pointer-events-none absolute inset-0 z-3
-          bg-[radial-gradient(ellipse_75%_35%_at_50%_49%,rgba(12,18,11,0.48)_0%,rgba(12,18,11,0.22)_48%,transparent_100%)]
+          bg-[radial-gradient(ellipse_at_50%_48%,rgba(221,190,139,0.17)_0%,rgba(221,190,139,0.07)_34%,transparent_70%)]
         "
       />
 
-      {/* Top readability shading */}
+      {/* Bottom readability gradient */}
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-x-0 top-0 z-4
-          h-[30%]
-          bg-gradient-to-b
-          from-[#10170F]/35
-          to-transparent
+          pointer-events-none absolute inset-0 z-4
+          bg-[linear-gradient(to_bottom,rgba(12,17,11,0.12)_0%,transparent_22%,transparent_54%,rgba(12,17,11,0.18)_72%,rgba(12,17,11,0.48)_100%)]
         "
       />
 
@@ -154,8 +153,8 @@ export function SaveTheDate() {
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-[8px] z-10
-          border border-[#E8D6B8]/50
+          pointer-events-none absolute inset-[10px] z-10
+          border border-[#E8D6B8]/55
           sm:inset-[18px]
         "
       />
@@ -164,8 +163,8 @@ export function SaveTheDate() {
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-[13px] z-10
-          border border-[#F1E3CD]/20
+          pointer-events-none absolute inset-[15px] z-10
+          border border-[#F1E3CD]/25
           sm:inset-[25px]
         "
       />
@@ -174,14 +173,14 @@ export function SaveTheDate() {
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-[8px] z-10
+          pointer-events-none absolute inset-[10px] z-10
           sm:inset-[18px]
         "
       >
-        <span className="absolute left-[-1px] top-[-1px] h-5 w-5 border-l border-t border-[#E8D6B8] sm:h-9 sm:w-9" />
-        <span className="absolute right-[-1px] top-[-1px] h-5 w-5 border-r border-t border-[#E8D6B8] sm:h-9 sm:w-9" />
-        <span className="absolute bottom-[-1px] left-[-1px] h-5 w-5 border-b border-l border-[#E8D6B8] sm:h-9 sm:w-9" />
-        <span className="absolute bottom-[-1px] right-[-1px] h-5 w-5 border-b border-r border-[#E8D6B8] sm:h-9 sm:w-9" />
+        <span className="absolute left-[-1px] top-[-1px] h-7 w-7 border-l border-t border-[#E8D6B8] sm:h-9 sm:w-9" />
+        <span className="absolute right-[-1px] top-[-1px] h-7 w-7 border-r border-t border-[#E8D6B8] sm:h-9 sm:w-9" />
+        <span className="absolute bottom-[-1px] left-[-1px] h-7 w-7 border-b border-l border-[#E8D6B8] sm:h-9 sm:w-9" />
+        <span className="absolute bottom-[-1px] right-[-1px] h-7 w-7 border-b border-r border-[#E8D6B8] sm:h-9 sm:w-9" />
       </div>
 
       {/* Main cover content */}
@@ -189,24 +188,25 @@ export function SaveTheDate() {
         className="
           relative z-20 mx-auto
           flex min-h-svh w-full max-w-5xl flex-1
-          flex-col items-center justify-start
-          px-7 pb-9 pt-10
+          flex-col items-center
+          px-8 pb-12 pt-12
           text-center
           sm:px-16 sm:pb-16 sm:pt-14
         "
       >
         {/* Top identity */}
         <header className="flex w-full shrink-0 flex-col items-center">
-          <div className="scale-[0.76] sm:scale-100">
+          <div className="scale-[0.86] sm:scale-100">
             <Monogram />
           </div>
 
-          <div className="mt-2 flex items-center justify-center gap-3 sm:mt-7">
-            <span className="h-px w-8 bg-[#E8D6B8]/65 sm:w-12" />
+          {/* Refined ornament */}
+          <div className="mt-5 flex items-center justify-center gap-3 sm:mt-7">
+            <span className="h-px w-9 bg-[#E8D6B8]/70 sm:w-12" />
 
             <svg
               viewBox="0 0 28 18"
-              className="h-3.5 w-6 text-[#E8D6B8] sm:h-[15px] sm:w-7"
+              className="h-[15px] w-7 text-[#E8D6B8]"
               fill="none"
               aria-hidden="true"
             >
@@ -218,41 +218,39 @@ export function SaveTheDate() {
               <circle cx="14" cy="9" r="1.2" fill="currentColor" />
             </svg>
 
-            <span className="h-px w-8 bg-[#E8D6B8]/65 sm:w-12" />
+            <span className="h-px w-9 bg-[#E8D6B8]/70 sm:w-12" />
           </div>
 
           <p
             className="
-              mt-4 max-w-[270px]
+              mt-5 max-w-[280px]
               text-[9px] font-medium uppercase
-              leading-[1.9] tracking-[0.17em]
-              text-[#FFF4E3]
-              drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)]
+              leading-[2] tracking-[0.19em]
+              text-[#F6EBDD]
+              drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]
               sm:mt-6 sm:max-w-none
               sm:text-[10px] sm:tracking-[0.28em]
             "
           >
             Together with their families,
-            <br className="sm:hidden" />
-            {" "}joyfully invite you to celebrate
+            <br className="sm:hidden" /> joyfully invite you to celebrate
           </p>
         </header>
 
-        {/* Main invitation details - moved towards bottom */}
+        {/* Names and invitation details */}
         <section
           className="
             mt-auto flex w-full shrink-0
             flex-col items-center
-            pt-8
-            sm:pt-14
+            pb-1 pt-12 sm:pb-2 sm:pt-16
           "
         >
           <p
             className="
-              text-[9px] font-semibold uppercase
-              tracking-[0.32em] text-[#F8EBD5]
-              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
-              sm:text-[11px] sm:tracking-[0.38em]
+              mb-3 text-[9px] font-medium uppercase
+              tracking-[0.38em] text-[#F2E4D0]
+              drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]
+              sm:mb-5 sm:text-[11px]
             "
           >
             The Wedding Of
@@ -261,26 +259,23 @@ export function SaveTheDate() {
           {/* Couple names */}
           <h1
             className="
-              mt-3 w-full text-center font-script
-              text-[clamp(3.1rem,10.5vw,5.7rem)]
-              leading-[1.12] tracking-normal
-              text-[#FFF0D8]
-              drop-shadow-[0_3px_5px_rgba(0,0,0,0.95)]
-              drop-shadow-[0_5px_18px_rgba(0,0,0,0.65)]
-              sm:mt-5
-              sm:leading-[1.2]
+              w-full text-center font-script
+              text-[clamp(3.2rem,11vw,5.7rem)]
+              leading-[1.2] tracking-normal
+              text-[#F5E5CB]
+              drop-shadow-[0_3px_16px_rgba(0,0,0,0.85)]
             "
           >
             {displayNames}
           </h1>
 
           {/* Decorative divider */}
-          <div className="mt-5 flex w-full max-w-[190px] items-center justify-center gap-3 sm:mt-7 sm:max-w-[310px]">
-            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#E8D6B8]/70 to-[#E8D6B8]" />
+          <div className="mt-5 flex w-full max-w-[250px] items-center justify-center gap-3 sm:mt-7 sm:max-w-[310px]">
+            <span className="h-px flex-1 bg-linear-to-r from-transparent via-[#E8D6B8]/60 to-[#E8D6B8]" />
 
             <svg
               viewBox="0 0 36 18"
-              className="h-3.5 w-7 shrink-0 text-[#E8D6B8] sm:h-4 sm:w-8"
+              className="h-4 w-8 shrink-0 text-[#E8D6B8]"
               fill="none"
               aria-hidden="true"
             >
@@ -292,64 +287,61 @@ export function SaveTheDate() {
               <circle cx="18" cy="9" r="1.4" fill="currentColor" />
             </svg>
 
-            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#E8D6B8]/70 to-[#E8D6B8]" />
+            <span className="h-px flex-1 bg-linear-to-l from-transparent via-[#E8D6B8]/60 to-[#E8D6B8]" />
           </div>
 
           {/* Wedding date */}
           <p
             className="
-              mt-5 text-[11px] font-semibold uppercase
-              tracking-[0.2em] text-[#FFF4E3]
-              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
+              mt-5 text-[11px] font-medium uppercase
+              tracking-[0.24em] text-[#F5EBDD]
+              drop-shadow-[0_2px_9px_rgba(0,0,0,0.9)]
               sm:mt-7 sm:text-base sm:tracking-[0.32em]
             "
           >
             {wedding.date.display}
           </p>
 
-          {/* Occasion tagline */}
           <p
             className="
-              mt-2 text-[8px] font-medium uppercase
-              tracking-[0.25em] text-[#EEDAB8]
-              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
+              mt-2 text-[8px] uppercase
+              tracking-[0.3em] text-[#E8D6B8]
+              drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]
               sm:mt-3 sm:text-[9px]
             "
           >
             A Celebration of Love
           </p>
-        </section>
 
-        {/* Bottom action */}
-        <div className="mt-7 flex w-full shrink-0 flex-col items-center pt-7 sm:mt-10 sm:pt-10">
+          {/* Open invitation button */}
           <button
             type="button"
             onClick={openInvitation}
             disabled={isOpenRequested}
             className="
-              group relative
-              inline-flex min-h-[54px]
-              w-full max-w-[310px]
-              items-center justify-center gap-5
-              border border-[#E8D6B8]/90
-              bg-[#10170F]/35
-              px-5 py-3
-              text-[9px] font-semibold uppercase
-              tracking-[0.22em] text-[#FFF4E3]
-              shadow-[0_5px_24px_rgba(0,0,0,0.3)]
-              backdrop-blur-[2px]
+              group relative mt-8
+              inline-flex min-h-[52px]
+              min-w-[220px] items-center
+              justify-center gap-5
+              border border-[#E8D6B8]/85
+              bg-[#25291D]/55
+              px-7 py-3
+              whitespace-nowrap
+              text-[9px] font-medium uppercase
+              tracking-[0.22em] text-[#F6EBDD]
+              shadow-[0_5px_24px_rgba(0,0,0,0.22)]
+              backdrop-blur-sm
               transition-all duration-500 ease-out
               hover:border-[#F5E5CB]
-              hover:bg-[#10170F]/55
-              hover:shadow-[0_5px_28px_rgba(0,0,0,0.4)]
+              hover:bg-[#E8D6B8]/15
+              hover:shadow-[0_5px_28px_rgba(0,0,0,0.3)]
               focus-visible:outline-2
               focus-visible:outline-offset-4
               focus-visible:outline-[#E8D6B8]
               disabled:cursor-not-allowed
               disabled:opacity-60
-              sm:min-h-[58px]
-              sm:max-w-[370px]
-              sm:px-9
+              sm:mt-10 sm:min-h-[58px]
+              sm:min-w-[245px] sm:px-9
               sm:text-[10px]
             "
           >
@@ -369,22 +361,23 @@ export function SaveTheDate() {
               →
             </span>
 
+            {/* Inner border */}
             <span
               aria-hidden="true"
               className="
                 pointer-events-none absolute inset-[3px]
-                border border-[#E8D6B8]/25
+                border border-[#E8D6B8]/20
               "
             />
           </button>
 
           {/* Bottom ornament */}
-          <div className="mt-5 flex items-center gap-3 text-[#E8D6B8]/85 sm:mt-9">
-            <span className="h-px w-6 bg-[#E8D6B8]/55 sm:w-7" />
+          <div className="mt-7 flex items-center gap-3 text-[#E8D6B8]/80 sm:mt-9">
+            <span className="h-px w-7 bg-[#E8D6B8]/45" />
             <span className="text-[9px]">✧</span>
-            <span className="h-px w-6 bg-[#E8D6B8]/55 sm:w-7" />
+            <span className="h-px w-7 bg-[#E8D6B8]/45" />
           </div>
-        </div>
+        </section>
       </div>
     </main>
   );

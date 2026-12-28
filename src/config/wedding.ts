@@ -36,12 +36,12 @@ export const wedding = {
     eyebrow: "TOGETHER WITH THEIR FAMILIES",
     invitationLine: "JOYFULLY INVITE YOU TO CELEBRATE",
     buttonLabel: "OPEN INVITATION",
-    image: "/images/save-date-new.jpeg",
+    image: "/images/save-the-date-cover-new.webp",
   },
 
   images: {
     hero: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=85",
-    story: "/images/story.webp",
+    story: "/images/save-date-new.jpeg",
     couple: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85",
     gallery: [
       "/images/gallery/gallery-4.webp",
