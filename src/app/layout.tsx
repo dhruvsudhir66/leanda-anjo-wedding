@@ -32,7 +32,7 @@ const siteUrl = "https://anjo-leanda-wedding.wyvernstack.com";
 
 // Absolute Open Graph image URL
 const shareImage =
-  "https://anjo-leanda-wedding.wyvernstack.com/images/wedding-share-v2.png";
+  "https://anjo-leanda-wedding.wyvernstack.com/images/og-betrothal-collage.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "The Wedding of Anjo & Leanda",
-        type: "image/png",
+        type: "image/jpg",
       },
     ],
   },
