@@ -107,44 +107,46 @@ export function SaveTheDate() {
         "
       />
 
-      {/* Cinematic shading */}
+      {/* Full-screen cinematic olive overlay */}
       <div
         aria-hidden="true"
         className="
-          absolute inset-0 z-1
-          bg-linear-to-b
-          from-[#172016]/55
-          via-[#1B2116]/10
+          pointer-events-none absolute inset-0 z-1
+          bg-[#10170F]/35
+        "
+      />
+
+      {/* Main readability gradient */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute inset-0 z-2
+          bg-gradient-to-b
+          from-[#10170F]/65
+          via-[#10170F]/15
           via-45%
-          to-[#151A12]/65
+          to-[#10170F]/70
         "
       />
 
-      {/* Warm olive colour wash */}
-      <div
-        aria-hidden="true"
-        className="
-          absolute inset-0 z-2
-          bg-[#77734C]/10
-          mix-blend-soft-light
-        "
-      />
-
-      {/* Central champagne glow */}
+      {/* Focused contrast behind the central typography */}
       <div
         aria-hidden="true"
         className="
           pointer-events-none absolute inset-0 z-3
-          bg-[radial-gradient(ellipse_at_50%_48%,rgba(221,190,139,0.15)_0%,rgba(221,190,139,0.05)_38%,transparent_72%)]
+          bg-[radial-gradient(ellipse_75%_35%_at_50%_49%,rgba(12,18,11,0.48)_0%,rgba(12,18,11,0.22)_48%,transparent_100%)]
         "
       />
 
-      {/* Bottom readability gradient */}
+      {/* Top readability shading */}
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-0 z-4
-          bg-[linear-gradient(to_bottom,rgba(12,17,11,0.12)_0%,transparent_25%,transparent_58%,rgba(12,17,11,0.18)_75%,rgba(12,17,11,0.5)_100%)]
+          pointer-events-none absolute inset-x-0 top-0 z-4
+          h-[30%]
+          bg-gradient-to-b
+          from-[#10170F]/35
+          to-transparent
         "
       />
 
@@ -187,7 +189,7 @@ export function SaveTheDate() {
         className="
           relative z-20 mx-auto
           flex min-h-svh w-full max-w-5xl flex-1
-          flex-col items-center justify-between
+          flex-col items-center justify-start
           px-7 pb-9 pt-10
           text-center
           sm:px-16 sm:pb-16 sm:pt-14
@@ -224,8 +226,8 @@ export function SaveTheDate() {
               mt-4 max-w-[270px]
               text-[9px] font-medium uppercase
               leading-[1.9] tracking-[0.17em]
-              text-[#F6EBDD]
-              drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]
+              text-[#FFF4E3]
+              drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)]
               sm:mt-6 sm:max-w-none
               sm:text-[10px] sm:tracking-[0.28em]
             "
@@ -236,10 +238,10 @@ export function SaveTheDate() {
           </p>
         </header>
 
-        {/* Main invitation details */}
+        {/* Main invitation details - moved towards bottom */}
         <section
           className="
-            flex w-full shrink-0
+            mt-auto flex w-full shrink-0
             flex-col items-center
             pt-8
             sm:pt-14
@@ -247,9 +249,9 @@ export function SaveTheDate() {
         >
           <p
             className="
-              text-[9px] font-medium uppercase
-              tracking-[0.32em] text-[#F2E4D0]
-              drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]
+              text-[9px] font-semibold uppercase
+              tracking-[0.32em] text-[#F8EBD5]
+              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
               sm:text-[11px] sm:tracking-[0.38em]
             "
           >
@@ -262,8 +264,9 @@ export function SaveTheDate() {
               mt-3 w-full text-center font-script
               text-[clamp(3.1rem,10.5vw,5.7rem)]
               leading-[1.12] tracking-normal
-              text-[#F5E5CB]
-              drop-shadow-[0_3px_16px_rgba(0,0,0,0.85)]
+              text-[#FFF0D8]
+              drop-shadow-[0_3px_5px_rgba(0,0,0,0.95)]
+              drop-shadow-[0_5px_18px_rgba(0,0,0,0.65)]
               sm:mt-5
               sm:leading-[1.2]
             "
@@ -271,9 +274,9 @@ export function SaveTheDate() {
             {displayNames}
           </h1>
 
-          {/* Minimal decorative divider */}
+          {/* Decorative divider */}
           <div className="mt-5 flex w-full max-w-[190px] items-center justify-center gap-3 sm:mt-7 sm:max-w-[310px]">
-            <span className="h-px flex-1 bg-linear-to-r from-transparent via-[#E8D6B8]/60 to-[#E8D6B8]" />
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#E8D6B8]/70 to-[#E8D6B8]" />
 
             <svg
               viewBox="0 0 36 18"
@@ -289,26 +292,27 @@ export function SaveTheDate() {
               <circle cx="18" cy="9" r="1.4" fill="currentColor" />
             </svg>
 
-            <span className="h-px flex-1 bg-linear-to-l from-transparent via-[#E8D6B8]/60 to-[#E8D6B8]" />
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#E8D6B8]/70 to-[#E8D6B8]" />
           </div>
 
           {/* Wedding date */}
           <p
             className="
-              mt-5 text-[11px] font-medium uppercase
-              tracking-[0.2em] text-[#F5EBDD]
-              drop-shadow-[0_2px_9px_rgba(0,0,0,0.9)]
+              mt-5 text-[11px] font-semibold uppercase
+              tracking-[0.2em] text-[#FFF4E3]
+              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
               sm:mt-7 sm:text-base sm:tracking-[0.32em]
             "
           >
             {wedding.date.display}
           </p>
 
+          {/* Occasion tagline */}
           <p
             className="
-              mt-2 text-[8px] uppercase
-              tracking-[0.25em] text-[#E8D6B8]
-              drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]
+              mt-2 text-[8px] font-medium uppercase
+              tracking-[0.25em] text-[#EEDAB8]
+              drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]
               sm:mt-3 sm:text-[9px]
             "
           >
@@ -317,7 +321,7 @@ export function SaveTheDate() {
         </section>
 
         {/* Bottom action */}
-        <div className="flex w-full shrink-0 flex-col items-center pt-7 sm:pt-10">
+        <div className="mt-7 flex w-full shrink-0 flex-col items-center pt-7 sm:mt-10 sm:pt-10">
           <button
             type="button"
             onClick={openInvitation}
@@ -327,17 +331,17 @@ export function SaveTheDate() {
               inline-flex min-h-[54px]
               w-full max-w-[310px]
               items-center justify-center gap-5
-              border border-[#E8D6B8]/85
-              bg-[#25291D]/55
+              border border-[#E8D6B8]/90
+              bg-[#10170F]/35
               px-5 py-3
-              text-[9px] font-medium uppercase
-              tracking-[0.22em] text-[#F6EBDD]
-              shadow-[0_5px_24px_rgba(0,0,0,0.22)]
-              backdrop-blur-sm
+              text-[9px] font-semibold uppercase
+              tracking-[0.22em] text-[#FFF4E3]
+              shadow-[0_5px_24px_rgba(0,0,0,0.3)]
+              backdrop-blur-[2px]
               transition-all duration-500 ease-out
               hover:border-[#F5E5CB]
-              hover:bg-[#E8D6B8]/15
-              hover:shadow-[0_5px_28px_rgba(0,0,0,0.3)]
+              hover:bg-[#10170F]/55
+              hover:shadow-[0_5px_28px_rgba(0,0,0,0.4)]
               focus-visible:outline-2
               focus-visible:outline-offset-4
               focus-visible:outline-[#E8D6B8]
@@ -369,16 +373,16 @@ export function SaveTheDate() {
               aria-hidden="true"
               className="
                 pointer-events-none absolute inset-[3px]
-                border border-[#E8D6B8]/20
+                border border-[#E8D6B8]/25
               "
             />
           </button>
 
-          {/* Small bottom ornament */}
-          <div className="mt-5 flex items-center gap-3 text-[#E8D6B8]/75 sm:mt-9">
-            <span className="h-px w-6 bg-[#E8D6B8]/45 sm:w-7" />
+          {/* Bottom ornament */}
+          <div className="mt-5 flex items-center gap-3 text-[#E8D6B8]/85 sm:mt-9">
+            <span className="h-px w-6 bg-[#E8D6B8]/55 sm:w-7" />
             <span className="text-[9px]">✧</span>
-            <span className="h-px w-6 bg-[#E8D6B8]/45 sm:w-7" />
+            <span className="h-px w-6 bg-[#E8D6B8]/55 sm:w-7" />
           </div>
         </div>
       </div>
